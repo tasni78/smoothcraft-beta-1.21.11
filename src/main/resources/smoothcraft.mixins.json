@@ -1,0 +1,20 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.smoothcraft.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"CloudSkipMixin",
+		"EntityCullMixin",
+		"NameTagCullMixin",
+		"ParticleFilterMixin",
+		"ParticleLimitMixin",
+		"ShadowCullMixin"
+	],
+	"server": [
+		"ServerThrottleMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
