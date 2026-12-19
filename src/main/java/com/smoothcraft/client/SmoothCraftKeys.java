@@ -1,5 +1,6 @@
 package com.smoothcraft.client;
 
+import com.smoothcraft.client.gui.SmoothCraftConfigScreen;
 import com.smoothcraft.config.SmoothCraftConfig;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.MinecraftClient;
@@ -14,6 +15,7 @@ import org.lwjgl.glfw.GLFW;
  *   F9 —— 开关整个模组（排查兼容性时一键关掉所有优化）
  */
 public final class SmoothCraftKeys {
+	private static KeyBinding openConfig;
 	private static KeyBinding toggleHud;
 	private static KeyBinding toggleMod;
 	private static KeyBinding reloadConfig;
@@ -22,6 +24,8 @@ public final class SmoothCraftKeys {
 	}
 
 	public static void register() {
+		openConfig = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+			"key.smoothcraft.open_config", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F6, KeyBinding.Category.MISC));
 		toggleHud = KeyBindingHelper.registerKeyBinding(new KeyBinding(
 			"key.smoothcraft.toggle_hud", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F8, KeyBinding.Category.MISC));
 		toggleMod = KeyBindingHelper.registerKeyBinding(new KeyBinding(
@@ -36,6 +40,13 @@ public final class SmoothCraftKeys {
 		}
 
 		boolean changed = false;
+
+		while (openConfig.wasPressed()) {
+			MinecraftClient mc = MinecraftClient.getInstance();
+			if (mc.currentScreen == null) {
+				mc.setScreen(new SmoothCraftConfigScreen(SmoothCraftConfig.get()));
+			}
+		}
 
 		while (toggleHud.wasPressed()) {
 			SmoothCraftConfig cfg = SmoothCraftConfig.get();
