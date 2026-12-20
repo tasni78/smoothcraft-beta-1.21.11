@@ -196,7 +196,8 @@ public class SmoothCraftConfigScreen extends Screen {
 
 	@Override
 	public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-		this.renderBackground(context, mouseX, mouseY, delta);
+		// 注意：1.21.11 的 Screen.renderWithTooltip 已经调用过 renderBackground（含背景模糊），
+		// 这里不能再调一次 —— 同一帧模糊两次会抛 "Can only blur once per frame"，游戏内必崩。
 		super.render(context, mouseX, mouseY, delta);
 
 		int titleColor = COLOR_TITLE;

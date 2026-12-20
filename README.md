@@ -86,7 +86,7 @@ Minecraft **1.21.11** · Fabric Loader **0.20.1+** · Fabric API **0.140.2+1.21.
 ```bash
 # 需要 JDK 21
 ./gradlew build
-# 产物：build/libs/smoothcraft-1.0.0-beta.2.jar
+# 产物：build/libs/smoothcraft-1.0.0-beta.3.jar
 ```
 
 ## 七、许可

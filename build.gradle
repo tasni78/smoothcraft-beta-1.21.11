@@ -48,3 +48,12 @@ jar {
 		rename { "${it}_$projectName" }
 	}
 }
+
+// TEMP: 客户端游戏测试配置
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "smoothcraft-test"
+		eula = true
+	}
+}

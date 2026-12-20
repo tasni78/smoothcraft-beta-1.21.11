@@ -2,6 +2,21 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.0-beta.3] - 2026-12-20
+
+### 修复
+
+- **设置界面在游戏内打开/点击时闪退**（`Can only blur once per frame`）
+  1.21.11 的 `Screen.renderWithTooltip` 会先自动调用 `renderBackground`（包含背景模糊），再调 `render`；
+  设置界面又在 `render` 里手动调了一次 `renderBackground`，同一帧模糊两次直接抛异常。
+  主菜单没有世界时走全景分支没暴露，游戏内必现。
+  修复：`render` 里不再重复调用 `renderBackground`（背景由外层统一画）。
+
+### 测试
+
+- 新增 Fabric Client GameTest（`runClientGameTest`）：自动建世界、游戏内打开设置界面、
+  翻页、保存并关闭，用于回归渲染路径（复现并验证了本次闪退）。
+
 ## [1.0.0-beta.2] - 2026-12-19
 
 ### 新增
